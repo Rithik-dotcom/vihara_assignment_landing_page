@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set your real estate investment criteria once and receive property matches from Vihara.">
+  <title>Buy-Box Match | Vihara</title>
+  <style>
+    :root {
+      --navy: #101b33;
+      --navy-2: #172642;
+      --red: #a83246;
+      --red-dark: #872638;
+      --ink: #172033;
+      --muted: #647087;
+      --paper: #f6f7f9;
+      --line: #e5e8ee;
+      --white: #fff;
+      --green: #26765a;
+      --shadow: 0 24px 70px rgba(13, 27, 51, .14);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: relative; z-index: 5; background: rgba(255,255,255,.96);
+      border-bottom: 1px solid rgba(229,232,238,.85);
+    }
+    .nav { min-height: 78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-size: 29px; font-weight: 800; letter-spacing: -1.8px; color: var(--navy); }
+    .brand span { color: var(--red); }
+    .nav-right { display:flex; align-items:center; gap:28px; }
+    .nav-link { color:#536078; font-size:14px; font-weight:650; }
+    .nav-link:hover { color:var(--red); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:9px;
+      border:0; border-radius:10px; padding:14px 21px; font-weight:750;
+      cursor:pointer; transition:transform .2s, background .2s, box-shadow .2s;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--red); color:white; box-shadow:0 10px 24px rgba(168,50,70,.2); }
+    .btn-primary:hover { background:var(--red-dark); }
+    .btn-outline { color:var(--navy); border:1px solid #cfd5df; background:white; }
+    .btn-small { padding:11px 16px; font-size:13px; }
+    .hero {
+      position:relative; overflow:hidden; color:white;
+      background: radial-gradient(circle at 80% 18%, rgba(168,50,70,.28), transparent 28%),
+                  linear-gradient(120deg, #0d1830 0%, #142441 60%, #1b2b49 100%);
+      padding:76px 0 82px;
+    }
+    .hero:before {
+      content:""; position:absolute; width:520px; height:520px; border:1px solid rgba(255,255,255,.07);
+      border-radius:50%; right:-180px; top:-240px; box-shadow:0 0 0 55px rgba(255,255,255,.018),0 0 0 110px rgba(255,255,255,.014);
+    }
+    .hero-grid { position:relative; display:grid; grid-template-columns:1.02fr .98fr; gap:58px; align-items:center; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:9px; padding:7px 12px; border-radius:99px;
+      background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.14);
+      color:#e8dce0; font-size:11px; font-weight:800; letter-spacing:1.35px; text-transform:uppercase;
+    }
+    .eyebrow-dot { width:7px; height:7px; border-radius:50%; background:#df8290; box-shadow:0 0 0 4px rgba(223,130,144,.13); }
+    h1 { margin:22px 0 18px; max-width:650px; font-size:clamp(42px,5.5vw,68px); line-height:1.04; letter-spacing:-3.5px; }
+    h1 em { color:#e5a0aa; font-style:normal; }
+    .hero-copy { max-width:560px; color:#c6cfdd; font-size:17px; line-height:1.75; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:13px; }
+    .hero .btn-outline { background:transparent; border-color:rgba(255,255,255,.3); color:white; }
+    .hero-note { display:flex; align-items:center; gap:10px; margin-top:23px; color:#aebbd0; font-size:12px; }
+    .check { display:inline-grid; place-items:center; width:19px; height:19px; border-radius:50%; background:rgba(89,176,139,.18); color:#8de0b8; font-size:12px; font-weight:900; }
+    .visual-wrap { position:relative; min-width:0; }
+    .property-scene {
+      min-height:420px; padding:20px; border-radius:26px; position:relative; overflow:hidden;
+      background:linear-gradient(145deg,#d8e0e7 0%,#9eafbb 100%);
+      box-shadow:0 28px 75px rgba(0,0,0,.28); color:var(--ink);
+    }
+    .house-art {
+      height:250px; position:relative; overflow:hidden; border-radius:17px;
+      background:linear-gradient(180deg,#a9c2d2 0%,#d9e2e2 65%,#8b9b8b 66%,#6e806f 100%);
+    }
+    .sun { position:absolute; width:54px;height:54px;border-radius:50%;background:#f4d8ad;right:12%;top:12%;opacity:.9; }
+    .cloud { position:absolute; width:90px;height:22px;border-radius:50px;background:rgba(255,255,255,.55);top:24%;left:10%; }
+    .home { position:absolute; width:57%;height:48%;left:21%;bottom:13%;background:#f4f0e9;border:2px solid rgba(47,59,67,.18);box-shadow:0 12px 18px rgba(28,43,45,.18); }
+    .roof { position:absolute;left:17%;bottom:57%;width:66%;height:35%;background:#5c4a48;clip-path:polygon(50% 0,100% 100%,0 100%); }
+    .door { position:absolute;bottom:0;left:44%;width:15%;height:53%;background:#755d50;border-radius:4px 4px 0 0; }
+    .window { position:absolute;bottom:33%;width:18%;height:22%;background:#8db6c4;border:4px solid #fff; }
+    .window.left {left:10%;}.window.right {right:10%;}
+    .shrub { position:absolute;bottom:10%;width:13%;height:18%;background:#526f57;border-radius:50% 50% 35% 35%; }
+    .shrub.one {left:8%;}.shrub.two {right:8%;height:14%;width:11%;}
+    .listing-card {
+      position:relative; margin:-35px 16px 0; padding:17px 18px; border-radius:16px;
+      background:white; box-shadow:0 15px 35px rgba(14,29,49,.17);
+    }
+    .listing-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .match-pill { color:var(--green); background:#eaf6f0; padding:6px 10px; border-radius:99px; font-size:11px; font-weight:850; }
+    .listing-label { color:#8791a1; font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+    .listing-title { font-size:18px; font-weight:800; color:var(--navy); margin:8px 0 2px; }
+    .listing-location { color:#788397; font-size:12px; }
+    .listing-bottom { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:14px; padding-top:13px; border-top:1px solid var(--line); }
+    .price { font-size:21px; color:var(--navy); font-weight:850; }
+    .price-note { font-size:11px; color:var(--green); font-weight:750; }
+    .value-note { color:#8992a1; font-size:10px; text-align:right; }
+    .float-tag {
+      position:absolute; right:-18px; top:42px; padding:12px 15px; border-radius:13px;
+      background:white; box-shadow:var(--shadow); color:var(--navy); font-size:12px; font-weight:800;
+    }
+    .float-tag span { display:block; color:var(--green); font-size:10px; font-weight:700; }
+    .trust-strip { background:#fff; border-bottom:1px solid var(--line); }
+    .trust-inner { display:flex; justify-content:center; flex-wrap:wrap; gap:34px; padding:22px 0; color:#68748a; font-size:12px; font-weight:700; }
+    .trust-inner span { display:flex; align-items:center; gap:8px; }
+    .tiny-check { color:var(--green); font-weight:900; }
+    section { scroll-margin-top:30px; }
+    .how { padding:88px 0 92px; background:var(--paper); }
+    .section-heading { max-width:680px; margin:0 auto 42px; text-align:center; }
+    .section-kicker { color:var(--red); font-size:11px; font-weight:850; letter-spacing:1.6px; text-transform:uppercase; }
+    h2 { color:var(--navy); font-size:clamp(30px,3.7vw,43px); line-height:1.15; letter-spacing:-1.7px; margin:12px 0 13px; }
+    .section-heading p { color:var(--muted); margin:0; font-size:15px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+    .step {
+      background:white; border:1px solid var(--line); border-radius:17px; padding:23px 20px;
+      min-height:205px; box-shadow:0 5px 18px rgba(20,35,58,.025);
+    }
+    .step-num { display:grid; place-items:center; width:39px;height:39px;border-radius:12px;background:#f7e9ec;color:var(--red);font-size:13px;font-weight:900; }
+    .step h3 { color:var(--navy); font-size:16px; margin:19px 0 7px; }
+    .step p { color:var(--muted); font-size:13px; line-height:1.65; margin:0; }
+    .bottom-cta {
+      padding:68px 0; background:white;
+    }
+    .cta-panel {
+      display:flex; align-items:center; justify-content:space-between; gap:28px;
+      padding:38px 42px; border-radius:22px; color:white;
+      background:linear-gradient(115deg,#111d36,#1b2d4d);
+    }
+    .cta-panel h2 { color:white; font-size:32px; margin:0 0 9px; }
+    .cta-panel p { margin:0; color:#c4cede; max-width:590px; font-size:14px; }
+    footer { background:#0c162b; color:#aeb9ca; padding:30px 0; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    footer .brand { color:white; font-size:24px; }
+    footer p { margin:5px 0 0; font-size:11px; }
+    .footer-note { font-size:11px; text-align:right; max-width:430px; }
+    .modal-backdrop {
+      display:none; position:fixed; inset:0; z-index:20; padding:20px; background:rgba(7,15,30,.72);
+      align-items:center; justify-content:center;
+    }
+    .modal-backdrop.open { display:flex; }
+    .modal {
+      width:min(590px,100%); max-height:min(90vh,760px); overflow:auto; background:white;
+      border-radius:20px; box-shadow:0 30px 90px rgba(0,0,0,.35); padding:27px;
+    }
+    .modal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; }
+    .modal h2 { font-size:27px; margin:0 0 6px; }
+    .modal-intro { color:var(--muted); font-size:13px; margin:0 0 20px; }
+    .close { border:0; background:#f0f2f5; color:#344056; width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:21px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field.full { grid-column:1/-1; }
+    .field label { color:#354158; font-size:12px; font-weight:800; }
+    .field select, .field input {
+      width:100%; min-height:45px; border:1px solid #dce1e8; border-radius:9px; padding:10px 11px;
+      background:white; color:#26334a; outline:none;
+    }
+    .field select:focus, .field input:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(168,50,70,.1); }
+    .form-submit { width:100%; margin-top:19px; }
+    .form-foot { color:#8791a1; font-size:10px; margin:12px 0 0; text-align:center; }
+    .success-state { display:none; padding:20px 0 5px; text-align:center; }
+    .success-icon { display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:#e9f6ef;color:var(--green);font-size:25px;margin:0 auto 15px; }
+    .success-state h3 { color:var(--navy); margin:0 0 8px; font-size:22px; }
+    .success-state p { color:var(--muted); font-size:13px; margin:0; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns:1fr; gap:45px; }
+      .hero-copy { max-width:680px; }
+      .visual-wrap { width:min(600px,100%); margin:0 auto; }
+      .steps { grid-template-columns:repeat(2,1fr); }
+      .float-tag { right:-8px; }
+    }
+    @media (max-width: 600px) {
+      .container { width:min(100% - 34px,1160px); }
+      .nav { min-height:67px; }
+      .brand { font-size:25px; }
+      .nav-right { gap:12px; }
+      .nav-link { display:none; }
+      .hero { padding:55px 0 62px; }
+      h1 { font-size:44px; letter-spacing:-2.4px; }
+      .hero-copy { font-size:15px; }
+      .hero-actions { align-items:stretch; flex-direction:column; }
+      .hero-actions .btn { width:100%; }
+      .property-scene { min-height:350px; padding:13px; }
+      .house-art { height:205px; }
+      .listing-card { margin:-27px 7px 0; padding:14px; }
+      .float-tag { top:20px; right:-5px; padding:9px 11px; font-size:10px; }
+      .trust-inner { gap:13px 20px; justify-content:flex-start; font-size:11px; }
+      .how { padding:65px 0; }
+      .steps { grid-template-columns:1fr; gap:11px; }
+      .step { min-height:auto; padding:20px; }
+      .cta-panel { padding:27px 22px; flex-direction:column; align-items:flex-start; }
+      .cta-panel h2 { font-size:27px; }
+      .cta-panel .btn { width:100%; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-note { text-align:left; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .modal { padding:22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Vihara home">vihara<span>.</span></a>
+      <nav class="nav-right" aria-label="Main navigation">
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#why-vihara">Why Buy-Box Match</a>
+        <button class="btn btn-primary btn-small" type="button" data-open-modal>Set up my Buy Box <span aria-hidden="true">→</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Introducing Buy-Box Match</div>
+          <h1>Stop searching.<br><em>Start matching.</em></h1>
+          <p class="hero-copy">
+            Tell Vihara what kind of investment property you're looking for.
+            Get new listings matched to your criteria and delivered by email and text
+            within an hour of going live.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-modal>Set up my Buy Box <span aria-hidden="true">→</span></button>
+            <a class="btn btn-outline" href="#how-it-works">See how it works</a>
+          </div>
+          <div class="hero-note"><span class="check">✓</span> Six quick questions. Your preferences. More relevant alerts.</div>
+        </div>
+
+        <div class="visual-wrap" aria-label="Illustrative property match preview">
+          <div class="float-tag">92% match <span>Fits this sample Buy Box</span></div>
+          <div class="property-scene">
+            <div class="house-art" aria-hidden="true">
+              <div class="sun"></div><div class="cloud"></div>
+              <div class="roof"></div><div class="home">
+                <div class="window left"></div><div class="window right"></div><div class="door"></div>
+              </div>
+              <div class="shrub one"></div><div class="shrub two"></div>
+            </div>
+            <div class="listing-card">
+              <div class="listing-top">
+                <span class="listing-label">Illustrative property alert</span>
+                <span class="match-pill">92% MATCH</span>
+              </div>
+              <div class="listing-title">3-bed home in Memphis</div>
+              <div class="listing-location">Memphis, Tennessee · Residential</div>
+              <div class="listing-bottom">
+                <div><div class="price">$156,000</div><div class="price-note">22% below estimated value*</div></div>
+                <div class="value-note">Illustrative estimate<br><strong>$200,000</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-inner">
+        <span><b class="tiny-check">✓</b> Match against your criteria</span>
+        <span><b class="tiny-check">✓</b> Email and text alerts</span>
+        <span><b class="tiny-check">✓</b> Match score and value comparison</span>
+      </div>
+    </div>
+
+    <section class="how" id="how-it-works">
+      <div class="container">
+        <div class="section-heading" id="why-vihara">
+          <div class="section-kicker">A smarter way to discover properties</div>
+          <h2>Your investment criteria.<br>Your property matches.</h2>
+          <p>Set your preferences once. Vihara checks new listings against your Buy Box so you can focus on the opportunities that fit what you're looking for.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-num">01</div>
+            <h3>Set your Buy Box</h3>
+            <p>Choose your preferred markets, price range, property type, strategy, condition tolerance and financing.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">02</div>
+            <h3>Get matched</h3>
+            <p>New listings are evaluated against your saved investment criteria and assigned a match score.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">03</div>
+            <h3>Receive an alert</h3>
+            <p>When a listing matches, receive an email and text alert within an hour of the listing going live.</p>
+          </article>
+          <article class="step">
+            <div class="step-num">04</div>
+            <h3>Review and decide</h3>
+            <p>Explore the property page, review its details and photos, and decide whether to submit an offer on Vihara.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Make your next property search more relevant.</h2>
+            <p>Start with six quick questions and tell Vihara what a good investment match looks like to you.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-open-modal>Build my Buy Box <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="#">vihara<span>.</span></a>
+        <p>Property opportunities matched to your investment criteria.</p>
+      </div>
+      <div class="footer-note">
+        *The property, match score, listing price and estimated value shown above are illustrative examples only, not live listings or investment advice. Property estimates are not guarantees.
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="buybox-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="section-kicker">Your investment preferences</div>
+          <h2 id="modal-title">Set up your Buy Box</h2>
+        </div>
+        <button class="close" type="button" aria-label="Close dialog" data-close-modal>×</button>
+      </div>
+      <p class="modal-intro">Six quick questions help illustrate how Vihara collects the preferences used for property matching.</p>
+
+      <form id="buybox-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="markets">1. Preferred markets</label>
+            <select id="markets" required>
+              <option value="">Select a market</option>
+              <option>Tennessee</option><option>Ohio</option><option>Texas</option>
+              <option>North Carolina</option><option>Georgia</option><option>Multiple markets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">2. Price range</label>
+            <select id="price" required>
+              <option value="">Select a range</option>
+              <option>Under $100,000</option><option>$100,000–$200,000</option>
+              <option>$200,000–$350,000</option><option>$350,000+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="type">3. Property type</label>
+            <select id="type" required>
+              <option value="">Select a type</option>
+              <option>Single-family</option><option>Multi-family</option>
+              <option>Condo / Townhouse</option><option>Any residential</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="strategy">4. Investment strategy</label>
+            <select id="strategy" required>
+              <option value="">Select a strategy</option>
+              <option>Buy-and-hold</option><option>Fix-and-flip</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="condition">5. Condition tolerance</label>
+            <select id="condition" required>
+              <option value="">Select condition</option>
+              <option>Move-in ready</option><option>Minor repairs</option>
+              <option>Needs renovation</option><option>Any condition</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="financing">6. Financing preference</label>
+            <select id="financing" required>
+              <option value="">Select financing</option>
+              <option>Cash</option><option>Conventional financing</option>
+              <option>Hard money</option><option>Other / flexible</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary form-submit" type="submit">Preview my Buy Box <span aria-hidden="true">→</span></button>
+        <p class="form-foot">Demo interaction only. This prototype does not save or submit your information to Vihara.</p>
+      </form>
+
+      <div class="success-state" id="success-state" aria-live="polite">
+        <div class="success-icon">✓</div>
+        <h3>Your sample Buy Box is ready.</h3>
+        <p>This prototype demonstrates the onboarding flow. In a live Vihara integration, these preferences would be securely saved to your account and used to match new listings.</p>
+        <button class="btn btn-outline" type="button" style="margin-top:20px" data-close-modal>Close preview</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('buybox-modal');
+    const form = document.getElementById('buybox-form');
+    const success = document.getElementById('success-state');
+    const openButtons = document.querySelectorAll('[data-open-modal]');
+    const closeButtons = document.querySelectorAll('[data-close-modal]');
+
+    function openModal() {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      const firstField = document.getElementById('markets');
+      if (firstField) firstField.focus();
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    openButtons.forEach(button => button.addEventListener('click', openModal));
+    closeButtons.forEach(button => button.addEventListener('click', closeModal));
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.style.display = 'none';
+      success.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
